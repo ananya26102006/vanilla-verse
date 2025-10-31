@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>VanillaVerse — Pure JavaScript Playground</title>
+<style>
+:root{
+  --bg0:#021021; --bg1:#071426; --card:#09182b; --accent:#06b6d4; --accent2:#8b5cf6; --muted:#9fb4c9; --glass:rgba(255,255,255,0.03);
+  --radius:12px; --maxw:1100px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; background:linear-gradient(180deg,var(--bg0),var(--bg1));
+  color:#eaf6ff; display:flex; align-items:center; justify-content:center; padding:28px;
+}
+.container{width:100%; max-width:var(--maxw); border-radius:var(--radius); overflow:hidden; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.003)); box-shadow:0 18px 60px rgba(2,6,23,0.7); border:1px solid rgba(255,255,255,0.03)}
+header{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 24px; border-bottom:1px solid rgba(255,255,255,0.02)}
+.brand{display:flex; gap:14px; align-items:center}
+.logo{width:56px; height:56px; border-radius:10px; background:linear-gradient(135deg,var(--accent2),var(--accent)); display:flex; align-items:center; justify-content:center; font-weight:800; color:#021}
+h1{margin:0; font-size:1.25rem}
+.lead{margin:4px 0 0; color:var(--muted); font-size:0.95rem}
+.body{display:grid; grid-template-columns:1fr 360px; gap:20px; padding:22px}
+.card{background:var(--card); border-radius:10px; padding:18px; border:1px solid var(--glass); box-shadow:0 8px 26px rgba(2,6,23,0.45)}
+h2{margin:0 0 10px 0; color:var(--accent)}
+.muted{color:var(--muted)}
+ul,ol{margin-left:18px}
+pre{background:rgba(0,0,0,0.12); padding:12px; border-radius:8px; color:#e6f8ff; overflow:auto}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,'Roboto Mono',monospace}
+.btn{display:inline-block; padding:10px 14px; border-radius:10px; text-decoration:none; font-weight:700; color:white; background:linear-gradient(90deg,var(--accent2),var(--accent)); box-shadow:0 8px 22px rgba(7,14,40,0.45)}
+.ghost{display:inline-block; padding:8px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); color:#cfe8ff; text-decoration:none}
+.footer{padding:14px 22px; border-top:1px solid rgba(255,255,255,0.02); display:flex; align-items:center; justify-content:space-between; color:var(--muted); font-size:.92rem}
+.grid-ex{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+.ex-box{background:rgba(255,255,255,0.02); padding:8px 10px; border-radius:8px; font-weight:700}
+@media(max-width:980px){.body{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="VanillaVerse contribution guide">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">VV</div>
+        <div>
+          <h1>VanillaVerse — The Pure JavaScript Playground</h1>
+          <div class="lead">A beginner-friendly collection of Vanilla JS mini-projects for learning, experimenting, and contributing without frameworks.</div>
+        </div>
+      </div>
+      <div>
+        <a class="btn" href="#" target="_blank" rel="noopener">Open Hub</a>
+        <a class="ghost" href="#" target="_blank" rel="noopener" style="margin-left:10px">Repository</a>
+      </div>
+    </header>
+
+    <div class="body">
+      <main class="card" tabindex="0">
+        <section>
+          <h2>Description</h2>
+          <p class="muted">VanillaVerse is an open collection of small, educational front-end projects built with plain HTML, CSS, and JavaScript. It is ideal for Hacktoberfest and first-time contributors who want to practice fundamentals and contribute to real projects without tooling overhead.</p>
+        </section>
+
+        <section style="margin-top:14px">
+          <h2>Highlights</h2>
+          <ul class="muted">
+            <li>Pure HTML, CSS, and JavaScript — no frameworks or build steps</li>
+            <li>Central Hub page to browse, search, and filter projects</li>
+            <li>Project stubs with runnable code and clear TODOs</li>
+            <li>Instant deployment on GitHub Pages or any static host</li>
+            <li>Collaborative, inclusive, and safe learning environment</li>
+          </ul>
+        </section>
+
+        <section style="margin-top:14px">
+          <h2>Quick Start</h2>
+          <ol class="muted">
+            <li>Clone or fork the repository:
+              <pre><code>git clone https://github.com/your-username/vanillaverse.git
+cd vanillaverse</code></pre>
+            </li>
+            <li>Open in your editor and run a local HTTP server or Live Server extension.</li>
+            <li>Open <code>index.html</code> in your browser to view the Hub.</li>
+            <li>Pick a project in <code>projects/</code>, complete TODOs in its <code>main.js</code>, test, and submit a PR.</li>
+          </ol>
+        </section>
+
+        <section style="margin-top:14px">
+          <h2>Project Structure</h2>
+          <pre><code>vanillaverse/
+├── index.html
+├── assets/
+├── data/projects.json
+├── projects/
+│   └── example/
+│       ├── index.html
+│       └── main.js
+└── .github/</code></pre>
+        </section>
+
+        <section style="margin-top:14px">
+          <h2>Contributing</h2>
+          <ul class="muted">
+            <li>Read <code>CODE_OF_CONDUCT.md</code> and <code>CONTRIBUTING.md</code>.</li>
+            <li>Choose a project, implement TODOs, run locally, and open a Pull Request.</li>
+            <li>Keep PRs focused and include a short description of changes and testing steps.</li>
+          </ul>
+        </section>
+
+        <section style="margin-top:14px">
+          <h2>Good First Issues</h2>
+          <ul class="muted">
+            <li>Add a new small feature (themes, levels, accessibility)</li>
+            <li>Fix bugs like keyboard navigation or animation glitches</li>
+            <li>Improve UX/UI: colors, layout, responsive tweaks</li>
+            <li>Look for GitHub issues tagged <strong>good first issue</strong> or <strong>help wanted</strong></li>
+          </ul>
+        </section>
+
+        <section style="margin-top:14px">
+          <h2>Learning & Safety</h2>
+          <p class="muted">No external libraries, no private data, and clear TODOs keep the space safe for experimentation. Follow coding guidelines and be respectful in discussions.</p>
+        </section>
+
+        <section style="margin-top:14px">
+          <h2>Examples</h2>
+          <div class="grid-ex">
+            <div class="ex-box">Interactive Clock</div>
+            <div class="ex-box">Drag & Drop To-Do</div>
+            <div class="ex-box">Canvas Drawing</div>
+            <div class="ex-box">Mini Game</div>
+            <div class="ex-box">Form Validator</div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="card" aria-label="sidebar">
+        <section>
+          <h2>Run Locally (Optional)</h2>
+          <pre><code>Use Live Server or a simple Python server:
+python -m http.server 8000
+Open http://localhost:8000/index.html</code></pre>
+        </section>
+
+        <section style="margin-top:14px">
+          <h2>Checklist Before PR</h2>
+          <ul class="muted">
+            <li>Project runs locally without errors</li>
+            <li>Code is readable and commented where needed</li>
+            <li>Added or updated README/instructions if necessary</li>
+            <li>Small and focused commits with clear messages</li>
+          </ul>
+        </section>
+
+        <section style="margin-top:14px">
+          <h2>Starter Code Example</h2>
+          <pre><code>document.addEventListener('DOMContentLoaded', ()=&gt;{
+  const el = document.querySelector('#app');
+  el.textContent = 'Hello from VanillaVerse';
+});</code></pre>
+        </section>
+
+        <section style="margin-top:14px">
+          <h2>Credits</h2>
+          <p class="muted">Built with 💛 by Hrishikesh Dalal and Venisha Kalola</p>
+        </section>
+
+        <section style="margin-top:14px">
+          <h2>License</h2>
+          <p class="muted">This project is licensed under the MIT License.</p>
+        </section>
+      </aside>
+    </div>
+
+    <div class="footer">
+      <div class="muted">VanillaVerse — pure JavaScript learning hub for contributors of all levels.</div>
+      <div class="muted">Happy hacking and learning!</div>
+    </div>
+  </div>
+</body>
+</html>
